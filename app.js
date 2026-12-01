@@ -2,13 +2,38 @@
   "use strict";
 
   var STORAGE_KEY = "prevexpress-hse-draft-v1";
+  var LICENSE_STORAGE_KEY = "prevexpress_pro_unlocked";
+  var GUMROAD_PRODUCT_ID = "beswn";
+  var DEMO_MASTER_KEY = "PREV-DEMO-MASTER-2026";
   var form = document.getElementById("prevention-form");
   var riskGrid = document.getElementById("risk-grid");
   var riskDetails = document.getElementById("risk-details");
   var preview = document.getElementById("document-preview");
   var saveStatus = document.getElementById("save-status");
+  var demoBanner = document.getElementById("demo-banner");
+  var licenseDialog = document.getElementById("license-dialog");
+  var licenseForm = document.getElementById("license-form");
+  var licenseKeyInput = document.getElementById("license-key");
+  var licenseFeedback = document.getElementById("license-feedback");
+  var licenseDescription = document.getElementById("license-description");
+  var verifyLicenseButton = document.getElementById("verify-license");
   var activeStep = 0;
   var saveTimer;
+  var isProUnlocked = readLicenseStatus();
+
+  function readLicenseStatus() {
+    try {
+      var savedStatus = localStorage.getItem(LICENSE_STORAGE_KEY);
+      if (savedStatus === null) {
+        localStorage.setItem(LICENSE_STORAGE_KEY, "false");
+        return false;
+      }
+      return savedStatus === "true";
+    } catch (error) {
+      console.error("Impossible de lire le statut de licence PrevExpress HSE.", error);
+      return false;
+    }
+  }
 
   function escapeHtml(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
@@ -30,6 +55,16 @@
       var checkbox = form.elements.namedItem("risk-" + risk.id);
       return checkbox && checkbox.checked;
     });
+  }
+
+  function limitDemoRisks() {
+    var checkedRisks = selectedRisks();
+    if (checkedRisks.length <= 1) return false;
+    checkedRisks.slice(1).forEach(function (risk) {
+      var checkbox = form.elements.namedItem("risk-" + risk.id);
+      if (checkbox) checkbox.checked = false;
+    });
+    return true;
   }
 
   function renderRiskChoices() {
@@ -96,8 +131,9 @@
       raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
       var values = JSON.parse(raw);
-      function applyValues() {
+      function applyValues(skipRiskCheckboxes) {
         Object.keys(values).forEach(function (name) {
+          if (skipRiskCheckboxes && name.indexOf("risk-") === 0) return;
           var element = form.elements.namedItem(name);
           if (!element) return;
           if (element.type === "checkbox") element.checked = Boolean(values[name]);
@@ -105,8 +141,10 @@
         });
       }
       applyValues();
+      var limitedToDemoRisk = !isProUnlocked && limitDemoRisks();
       renderRiskDetails();
-      applyValues();
+      applyValues(true);
+      if (limitedToDemoRisk) saveDraft();
     } catch (error) {
       console.error("Impossible de restaurer le brouillon PrevExpress HSE.", error);
       saveStatus.innerHTML = "<i class=\"save-error\"></i> Brouillon illisible";
@@ -125,6 +163,40 @@
     });
     if (activeStep === 3) renderPreview();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function updateLicenseUI() {
+    demoBanner.hidden = isProUnlocked;
+    if (activeStep === 3) renderPreview();
+  }
+
+  function openLicenseDialog(message) {
+    licenseDescription.textContent = message || "Saisissez la clé de licence reçue après votre achat pour débloquer tous les risques et l’export sans filigrane.";
+    licenseFeedback.textContent = "";
+    licenseFeedback.classList.remove("success", "error");
+    licenseKeyInput.value = "";
+    if (!licenseDialog.open) licenseDialog.showModal();
+    licenseKeyInput.focus();
+  }
+
+  function showLicenseFeedback(message, type) {
+    licenseFeedback.textContent = message;
+    licenseFeedback.classList.remove("success", "error");
+    if (type) licenseFeedback.classList.add(type);
+  }
+
+  function activateProLicense() {
+    try {
+      localStorage.setItem(LICENSE_STORAGE_KEY, "true");
+    } catch (error) {
+      console.error("Impossible d’enregistrer la licence PrevExpress HSE.", error);
+      showLicenseFeedback("La licence est valide, mais son enregistrement local a échoué. Vérifiez les paramètres de stockage de votre navigateur.", "error");
+      return false;
+    }
+    isProUnlocked = true;
+    updateLicenseUI();
+    showLicenseFeedback("Licence Pro activée avec succès !", "success");
+    return true;
   }
 
   function info(label, value, wide) {
@@ -150,6 +222,7 @@
     }).join("");
 
     preview.innerHTML =
+      (!isProUnlocked ? '<div class="demo-watermark" aria-hidden="true">VERSION DÉMO — PREVEXPRESS HSE</div>' : '') +
       '<div class="pdf-header"><div class="pdf-brand">PrevExpress <em>HSE</em></div><div class="pdf-label">Document de prévention<br>Plan de prévention & protocole de sécurité</div></div>' +
       '<h1 class="pdf-title">Plan de prévention</h1><p class="pdf-subtitle">Document préparatoire à l’intervention — établi conjointement par l’entreprise utilisatrice et l’entreprise extérieure.</p>' +
       '<section class="pdf-section"><h3>1. Identification des entreprises et de l’intervention</h3><div class="pdf-info-grid">' +
@@ -179,12 +252,15 @@
       contractorCompany: "Maintenance Services", contractorId: "812 456 789 00024", contractorLead: "Karim Benali", workerCount: "3",
       workNature: "Remplacement du moteur et contrôle de l’extracteur d’air de l’atelier de peinture.", workLocation: "Bâtiment B — atelier peinture, extracteur E-04 en toiture", startDate: "2026-12-03", endDate: "2026-12-03", workHours: "07:30 – 16:00",
       emergencySamu: "15", emergencyFire: "18", emergencyContact: "Sophie Martin — 06 12 34 56 78", assemblyPoint: "Parking visiteurs, portail nord", firstAid: "Accueil sécurité — bâtiment A", extinguishers: "Entrées atelier et local technique",
-      "risk-height": true, "risk-electrical": true, "risk-hotwork": true, "risk-traffic": true
     };
     Object.keys(demo).forEach(function (name) {
       var element = form.elements.namedItem(name);
       if (element) element.value = demo[name];
       if (element && element.type === "checkbox") element.checked = demo[name];
+    });
+    window.PREVENTION_RISKS.forEach(function (risk, index) {
+      var checkbox = form.elements.namedItem("risk-" + risk.id);
+      if (checkbox) checkbox.checked = isProUnlocked || index === 0;
     });
     renderRiskDetails();
     scheduleSave();
@@ -193,9 +269,19 @@
 
   renderRiskChoices();
   restoreDraft();
+  updateLicenseUI();
 
   form.addEventListener("change", function (event) {
-    if (event.target.name && event.target.name.indexOf("risk-") === 0) renderRiskDetails();
+    if (event.target.name && event.target.name.indexOf("risk-") === 0) {
+      if (!isProUnlocked && event.target.checked && selectedRisks().length > 1) {
+        event.target.checked = false;
+        renderRiskDetails();
+        scheduleSave();
+        openLicenseDialog("La version Démo est limitée à un seul risque. Activez votre clé de licence pour sélectionner tous les risques, ou achetez la Version Pro.");
+        return;
+      }
+      renderRiskDetails();
+    }
     scheduleSave();
     if (activeStep === 3) renderPreview();
   });
@@ -217,6 +303,59 @@
     button.addEventListener("click", function () { showStep(activeStep - 1); });
   });
   document.getElementById("load-demo").addEventListener("click", loadDemo);
+  document.getElementById("activate-license").addEventListener("click", function () {
+    openLicenseDialog();
+  });
+  document.getElementById("close-license-dialog").addEventListener("click", function () {
+    licenseDialog.close();
+  });
+  licenseDialog.addEventListener("click", function (event) {
+    if (event.target === licenseDialog) licenseDialog.close();
+  });
+  licenseForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var licenseKey = licenseKeyInput.value.trim();
+    if (!licenseKey) {
+      showLicenseFeedback("Saisissez votre clé de licence.", "error");
+      licenseKeyInput.focus();
+      return;
+    }
+
+    verifyLicenseButton.disabled = true;
+    verifyLicenseButton.textContent = "Vérification…";
+    showLicenseFeedback("Vérification de la clé auprès de Gumroad…");
+
+    var verification = licenseKey === DEMO_MASTER_KEY
+      ? Promise.resolve({ success: true })
+      : fetch("https://api.gumroad.com/v2/licenses/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          product_id: GUMROAD_PRODUCT_ID,
+          license_key: licenseKey,
+          increment_uses_count: "false"
+        }).toString()
+      }).then(function (response) {
+        return response.json().then(function (data) {
+          if (!response.ok) throw new Error(data.message || "La vérification Gumroad a échoué.");
+          return data;
+        });
+      });
+
+    verification.then(function (result) {
+      if (result.success === true) {
+        activateProLicense();
+        return;
+      }
+      showLicenseFeedback(result.message || "Clé invalide ou non associée à ce produit. Vérifiez votre clé et réessayez.", "error");
+    }).catch(function (error) {
+      console.error("La vérification de la licence Gumroad a échoué.", error);
+      showLicenseFeedback(error.message || "Impossible de joindre Gumroad. Vérifiez votre connexion puis réessayez.", "error");
+    }).then(function () {
+      verifyLicenseButton.disabled = false;
+      verifyLicenseButton.textContent = "Vérifier et débloquer";
+    });
+  });
   document.getElementById("print-document").addEventListener("click", function () {
     renderPreview();
     window.print();

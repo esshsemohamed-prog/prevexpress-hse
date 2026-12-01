@@ -22,6 +22,13 @@
   </header>
 
   <main class="app-shell">
+    <aside class="demo-banner" id="demo-banner">
+      <p><strong>Mode Démo Gratuit (limité à 1 risque)</strong> — Passez à la Version Pro Illimitée pour débloquer tous les risques et l'export officiel sans filigrane</p>
+      <div class="demo-banner-actions">
+        <button class="button button-secondary" id="activate-license" type="button">Activer ma clé de licence</button>
+        <a class="button button-primary" href="https://prevexpress.gumroad.com/l/beswn" target="_blank" rel="noopener noreferrer">Acheter une licence (149 €)</a>
+      </div>
+    </aside>
     <section class="intro">
       <div>
         <p class="eyebrow">ESPACE PRÉVENTION · ÉDITION DE DOCUMENT</p>
@@ -122,6 +129,19 @@
 
     <footer class="app-footer"><span>PrevExpress HSE</span><span>Outil d’aide à la préparation · À valider conjointement par les entreprises</span></footer>
   </main>
+  <dialog class="license-dialog" id="license-dialog" aria-labelledby="license-title">
+    <form id="license-form">
+      <button class="dialog-close" id="close-license-dialog" type="button" aria-label="Fermer">×</button>
+      <span class="dialog-icon" aria-hidden="true">✦</span>
+      <p class="eyebrow">PREVEXPRESS HSE · VERSION PRO</p>
+      <h2 id="license-title">Activer votre Licence Pro</h2>
+      <p class="license-description" id="license-description">Saisissez la clé de licence reçue après votre achat pour débloquer tous les risques et l’export sans filigrane.</p>
+      <label class="field license-key-field"><span>Clé de licence</span><input id="license-key" name="licenseKey" type="text" autocomplete="off" placeholder="Saisissez votre clé Gumroad" required></label>
+      <p class="license-feedback" id="license-feedback" aria-live="polite"></p>
+      <button class="button button-primary license-submit" id="verify-license" type="submit">Vérifier et débloquer</button>
+      <a class="license-buy-link" href="https://prevexpress.gumroad.com/l/beswn" target="_blank" rel="noopener noreferrer">Acheter une licence Pro (149 €) ↗</a>
+    </form>
+  </dialog>
   <script src="data-risques.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"></script>
   <script src="app.js"></script>
