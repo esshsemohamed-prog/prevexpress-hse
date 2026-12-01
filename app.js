@@ -17,6 +17,8 @@
   var licenseFeedback = document.getElementById("license-feedback");
   var licenseDescription = document.getElementById("license-description");
   var verifyLicenseButton = document.getElementById("verify-license");
+  var legalDialog = document.getElementById("legal-dialog");
+  var legalDialogTitle = document.getElementById("legal-dialog-title");
   var activeStep = 0;
   var saveTimer;
   var isProUnlocked = readLicenseStatus();
@@ -311,6 +313,22 @@
   });
   licenseDialog.addEventListener("click", function (event) {
     if (event.target === licenseDialog) licenseDialog.close();
+  });
+  document.querySelectorAll("[data-legal-link]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var selectedPolicy = button.dataset.legalLink;
+      legalDialogTitle.textContent = button.dataset.legalTitle;
+      legalDialog.querySelectorAll("[data-legal-content]").forEach(function (article) {
+        article.hidden = article.dataset.legalContent !== selectedPolicy;
+      });
+      legalDialog.showModal();
+    });
+  });
+  document.getElementById("close-legal-dialog").addEventListener("click", function () {
+    legalDialog.close();
+  });
+  legalDialog.addEventListener("click", function (event) {
+    if (event.target === legalDialog) legalDialog.close();
   });
   licenseForm.addEventListener("submit", function (event) {
     event.preventDefault();

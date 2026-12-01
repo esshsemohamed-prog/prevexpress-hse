@@ -127,8 +127,58 @@
       </section>
     </form>
 
-    <footer class="app-footer"><span>PrevExpress HSE</span><span>Outil d’aide à la préparation · À valider conjointement par les entreprises</span></footer>
+    <footer class="app-footer">
+      <strong class="footer-offer">PrevExpress HSE — Licence Pro Illimitée : 149 € TTC (Paiement unique à vie) | Contact support : <a href="mailto:support@prevexpress-hse.com">support@prevexpress-hse.com</a></strong>
+      <nav class="footer-legal-links" aria-label="Informations légales">
+        <button type="button" data-legal-link="terms" data-legal-title="Conditions Générales de Vente (Terms of Service)">Conditions Générales de Vente (Terms of Service)</button>
+        <button type="button" data-legal-link="privacy" data-legal-title="Politique de Confidentialité (Privacy Policy)">Politique de Confidentialité (Privacy Policy)</button>
+        <button type="button" data-legal-link="refund" data-legal-title="Politique de Remboursement (Refund Policy — Remboursement sous 14 jours)">Politique de Remboursement (Refund Policy — Remboursement sous 14 jours)</button>
+      </nav>
+      <span class="footer-note">Outil d’aide à la préparation · À valider conjointement par les entreprises</span>
+    </footer>
   </main>
+  <dialog class="legal-dialog" id="legal-dialog" aria-labelledby="legal-dialog-title">
+    <div class="legal-dialog-header">
+      <h2 id="legal-dialog-title"></h2>
+      <button class="dialog-close" id="close-legal-dialog" type="button" aria-label="Fermer">×</button>
+    </div>
+    <div class="legal-dialog-content">
+      <article data-legal-content="terms" hidden>
+        <p class="legal-updated">Informations commerciales de PrevExpress HSE</p>
+        <h3>Vendeur et contact</h3>
+        <p>Le service PrevExpress HSE est édité par Mohamed Megherbi, établi à El Affroun, wilaya de Blida, Algérie. Contact : <a href="mailto:esshsemohamed@gmail.com">esshsemohamed@gmail.com</a>. Le support produit est joignable à <a href="mailto:support@prevexpress-hse.com">support@prevexpress-hse.com</a>. L’adresse postale détaillée et le numéro d’immatriculation ou d’identification fiscale ne sont pas communiqués dans les informations actuellement disponibles.</p>
+        <h3>Produit, prix et commande</h3>
+        <p>La Licence Pro Illimitée est proposée au prix affiché de 149 € TTC, en paiement unique, sans abonnement récurrent. Elle déverrouille les fonctionnalités Pro décrites sur la page du produit, notamment la sélection illimitée des risques et l’export sans filigrane. Le prix total, la devise et les éventuelles taxes applicables sont confirmés sur la page de paiement avant validation de la commande. L’acheteur bénéficie d’une garantie commerciale de remboursement intégral sous 14 jours calendaires à compter de l’achat, selon la Politique de Remboursement.</p>
+        <p>Paddle.com agit comme Merchant of Record (revendeur officiel) : Paddle gère le paiement, la facturation et les demandes relatives à la transaction pour les commandes passées via son parcours de commande. Le prix total, la devise et les taxes applicables sont présentés avant validation ; la confirmation de commande fait foi. Les données de paiement sont traitées par Paddle selon ses propres conditions.</p>
+        <h3>Licence et utilisation</h3>
+        <p>Après achat, l’acheteur reçoit une clé de licence à utiliser pour activer les fonctions Pro. La licence est destinée à l’usage professionnel de l’acheteur ou de son organisation, est personnelle et non transférable, et ne peut être revendue, partagée publiquement ou utilisée pour redistribuer le logiciel. L’utilisateur s’engage à ne pas contourner les contrôles d’accès ni à décompiler le service, sous réserve des droits impératifs prévus par la loi.</p>
+        <p>« À vie » désigne un droit d’utilisation sans échéance ni renouvellement payant pour la version du produit achetée, tant que le service est proposé. Cela ne constitue pas une garantie de mises à jour, d’évolutions ou de disponibilité perpétuelle du service. Les modifications substantielles des conditions ne retirent pas les droits déjà acquis par le consommateur.</p>
+        <h3>Nature du service et responsabilité</h3>
+        <p>PrevExpress HSE est un outil d’aide à la préparation de documents. Ses propositions ne remplacent ni l’inspection préalable, ni l’évaluation des risques réelle, ni les obligations légales, permis, consignes ou validations des entreprises. L’acheteur reste responsable de vérifier, adapter et faire valider les documents avant toute intervention. Les garanties et droits impératifs applicables au consommateur restent inchangés.</p>
+        <h3>Droit applicable et réclamations</h3>
+        <p>Pour toute question ou réclamation, contactez le support à <a href="mailto:support@prevexpress-hse.com">support@prevexpress-hse.com</a>. Les droits impératifs dont bénéficie le consommateur dans son pays de résidence prévalent sur toute stipulation contraire.</p>
+      </article>
+      <article data-legal-content="privacy" hidden>
+        <p class="legal-updated">Données personnelles et confidentialité</p>
+        <h3>Données enregistrées dans votre navigateur</h3>
+        <p>Les informations saisies dans le formulaire et votre état d’activation de licence sont enregistrés localement dans le stockage de votre navigateur (localStorage) afin de restaurer votre brouillon sur cet appareil. Le contenu de vos plans n’est pas envoyé à PrevExpress HSE par l’application. Il peut être supprimé en effaçant les données de site de votre navigateur ; il n’est alors plus récupérable par l’application.</p>
+        <h3>Prestataires tiers</h3>
+        <p>Lors de l’activation, la clé saisie est transmise à l’API de Gumroad pour vérifier la licence. Ne saisissez pas dans le formulaire d’informations sensibles qui ne sont pas nécessaires à cette vérification. Pour un achat passé via le parcours de commande Paddle, Paddle.com agit comme Merchant of Record et traite les données nécessaires au paiement, à la facturation et au suivi de la commande selon sa propre politique de confidentialité. Ces données de transaction ne sont pas enregistrées par l’application.</p>
+        <p>La page charge également des ressources techniques tierces nécessaires à son affichage ou à la génération de documents. Le navigateur peut communiquer avec leurs hébergeurs pour les télécharger. L’application n’utilise pas les données du formulaire à des fins publicitaires.</p>
+        <h3>Vos choix et vos droits</h3>
+        <p>Vous pouvez effacer le brouillon en supprimant les données du site dans les paramètres de votre navigateur. Pour toute question relative à la confidentialité ou pour exercer les droits applicables à votre situation, écrivez à <a href="mailto:esshsemohamed@gmail.com">esshsemohamed@gmail.com</a>. Les demandes relatives aux données de paiement doivent être adressées au prestataire qui a traité la commande.</p>
+      </article>
+      <article data-legal-content="refund" hidden>
+        <p class="legal-updated">Garantie commerciale de remboursement — 14 jours</p>
+        <h3>Un remboursement sous 14 jours</h3>
+        <p>Vous pouvez demander le remboursement intégral de votre Licence Pro dans les 14 jours calendaires suivant l’achat, sans avoir à justifier votre décision. Cette garantie s’applique aussi aux achats de contenu ou de service numérique et ne dépend pas de la désactivation préalable de la licence. Elle s’ajoute aux droits légaux dont vous pourriez bénéficier.</p>
+        <h3>Comment faire la demande</h3>
+        <p>Écrivez à <a href="mailto:support@prevexpress-hse.com">support@prevexpress-hse.com</a> dans les 14 jours suivant la commande, en indiquant l’adresse e-mail utilisée lors de l’achat, la date de commande et sa référence si disponible. Pour une commande traitée via Paddle, la demande est transmise à Paddle, Merchant of Record, qui effectue le remboursement sur le moyen de paiement d’origine. Le délai d’apparition dépend de l’établissement bancaire et du prestataire de paiement.</p>
+        <h3>Après remboursement</h3>
+        <p>La licence remboursée ne doit plus être utilisée. Son activation Pro pourra être désactivée après confirmation du remboursement. Pour toute difficulté, contactez le support à <a href="mailto:support@prevexpress-hse.com">support@prevexpress-hse.com</a>.</p>
+      </article>
+    </div>
+  </dialog>
   <dialog class="license-dialog" id="license-dialog" aria-labelledby="license-title">
     <form id="license-form">
       <button class="dialog-close" id="close-license-dialog" type="button" aria-label="Fermer">×</button>
