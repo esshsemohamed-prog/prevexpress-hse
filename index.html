@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0F172A">
   <meta name="description" content="Créez un plan de prévention et protocole de sécurité clair, prêt à relire et à signer.">
   <title>PrevExpress HSE — Plan de prévention</title>
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -26,7 +27,7 @@
       <p><strong>Mode Démo Gratuit (limité à 1 risque)</strong> — Passez à la Version Pro Illimitée pour débloquer tous les risques et l'export officiel sans filigrane</p>
       <div class="demo-banner-actions">
         <button class="button button-secondary" id="activate-license" type="button">Activer ma clé de licence</button>
-        <a class="button button-primary" href="https://prevexpress.gumroad.com/l/beswn" target="_blank" rel="noopener noreferrer">Acheter une licence (149 €)</a>
+        <button class="button button-primary" data-paddle-checkout type="button">Acheter une licence (149 €)</button>
       </div>
     </aside>
     <section class="intro">
@@ -186,10 +187,10 @@
       <p class="eyebrow">PREVEXPRESS HSE · VERSION PRO</p>
       <h2 id="license-title">Activer votre Licence Pro</h2>
       <p class="license-description" id="license-description">Saisissez la clé de licence reçue après votre achat pour débloquer tous les risques et l’export sans filigrane.</p>
-      <label class="field license-key-field"><span>Clé de licence</span><input id="license-key" name="licenseKey" type="text" autocomplete="off" placeholder="Saisissez votre clé Gumroad" required></label>
+      <label class="field license-key-field"><span>Clé de licence</span><input id="license-key" name="licenseKey" type="text" autocomplete="off" placeholder="Saisissez votre clé de licence" required></label>
       <p class="license-feedback" id="license-feedback" aria-live="polite"></p>
       <button class="button button-primary license-submit" id="verify-license" type="submit">Vérifier et débloquer</button>
-      <a class="license-buy-link" href="https://prevexpress.gumroad.com/l/beswn" target="_blank" rel="noopener noreferrer">Acheter une licence Pro (149 €) ↗</a>
+      <button class="license-buy-link" data-paddle-checkout type="button">Acheter une licence Pro (149 €) ↗</button>
     </form>
   </dialog>
   <script src="data-risques.js"></script>

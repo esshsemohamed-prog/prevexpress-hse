@@ -1,6 +1,17 @@
 (function () {
   "use strict";
 
+  Paddle.Initialize({
+    token: 'live_9d928e16d6570d282df70076fbb',
+    eventCallback: function (data) {
+      if (data.name === 'checkout.completed') {
+        localStorage.setItem('prevexpress_pro_unlocked', 'true');
+        alert('Paiement validé ! Votre Licence Pro PrevExpress HSE est activée.');
+        location.reload();
+      }
+    }
+  });
+
   var STORAGE_KEY = "prevexpress-hse-draft-v1";
   var LICENSE_STORAGE_KEY = "prevexpress_pro_unlocked";
   var GUMROAD_PRODUCT_ID = "beswn";
@@ -305,6 +316,11 @@
     button.addEventListener("click", function () { showStep(activeStep - 1); });
   });
   document.getElementById("load-demo").addEventListener("click", loadDemo);
+  document.querySelectorAll("[data-paddle-checkout]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      Paddle.Checkout.open({ items: [{ priceId: 'pri_01m8s8weahtvgracncf4yffr0y', quantity: 1 }] });
+    });
+  });
   document.getElementById("activate-license").addEventListener("click", function () {
     openLicenseDialog();
   });
